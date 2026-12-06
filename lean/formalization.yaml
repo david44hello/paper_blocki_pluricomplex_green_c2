@@ -13,13 +13,16 @@ project:
     Omega_eta (0 < eta <= exp(-100)) has single-pole pluricomplex Green function
     g_{Omega_eta}(., 0) outside C^2(Omega_eta \ {0}), together with the quantitative pointwise
     failure along the interior hypersurface under an explicit ContDiffOn R 1 (C^1) hypothesis
-    on g_{Omega_eta}(., 0); and (2) Theorem 1.2 in C^2, proving unconditionally (zero
+    on g_{Omega_eta}(., 0) (left difference-quotient liminf along tProfileEta at s_0 + delta,
+    and either a right flat plateau or a right zero limit along tProfileEta at s_0 - delta);
+    and (2) Theorem 1.2 in C^2, proving unconditionally (zero
     regularity hypotheses) the existence of an even smooth cutoff chi, the explicit Lambert-W
     formula and exact right second-derivative limit 8*pi^2 / (pi^2 + 2)^3 above Sigma_c on the
     smoothly bounded strictly pseudoconvex annular Hartogs domain Omega_exp, and failure of
     g_{Omega_exp}(., (1, 0)) to belong to C^2(Omega_exp \ {(1, 0)}), together with the
-    quantitative Mobius-sector pointwise curvature ceiling along Sigma_c under an explicit
-    ContDiffOn R 1 (C^1) hypothesis on g_{Omega_exp}(., (1, 0)). All supporting numbered
+    quantitative pointwise failure along Sigma_c under an explicit ContDiffOn R 1 (C^1)
+    hypothesis on g_{Omega_exp}(., (1, 0)) (either a left flat plateau or a strict left
+    difference-quotient limsup ceiling along tProfileExp at lambda_c + delta). All supporting numbered
     results of the paper (Proposition 2.1, Lemmas 2.2-2.3, and Lemmas 3.1-3.3, including
     self-contained Lean proofs of Kiselman's minimum principle and Fenchel-Moreau duality) are
     likewise proved from Lean's three standard axioms alone in BlockiGreen.Paper.Statements
@@ -93,8 +96,8 @@ status:
     Formalizes the v1.02 paper (Zenodo 10.5281/zenodo.24886215, 21 pp.) in Lean 4.35.0 from
     Lean's three standard axioms alone (propext, Classical.choice, Quot.sound), with zero
     custom axioms and zero sorry anywhere in lean/BlockiGreen/ or lean/RegistrySolution.lean.
-    The self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 412 lines /
-    22.0 KiB, namespace BlockiGreenRegistry) compares the 6 flagship Theorem 1.1 and Theorem
+    The self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 424 lines /
+    23.0 KiB, namespace BlockiGreenRegistry) compares the 6 flagship Theorem 1.1 and Theorem
     1.2 declarations directly against lean/RegistrySolution.lean (each discharged in one line
     from BlockiGreen.Paper.Statements): four are proved with zero regularity hypotheses
     (theorem_1_1_contractible_not_C2, theorem_1_2_chi_exists,
@@ -136,8 +139,11 @@ fidelity:
     C^2 regularity already implies C^1 regularity, so Blocki's (2000) C^{1,1} theorem is not
     needed to refute C^2; the two pointwise failure statements
     (theorem_1_1_pointwise_failure_given_C1 and theorem_1_2_part2_pointwise_failure_given_C1)
-    carry an explicit ContDiffOn R 1 hypothesis matching the paper's pointwise curvature-gap
-    statements. Proof-route precision documented in lean/WHAT_TO_READ.md, lean/AUDIT_NOTES.md,
+    carry an explicit ContDiffOn R 1 hypothesis and express the one-sided curvature estimates
+    along the explicit Legendre-profile trajectories (tProfileEta at s_0 + delta and s_0 - delta
+    for Theorem 1.1, and tProfileExp at lambdaCrit + delta for Theorem 1.2(2)), explicitly
+    retaining the flat-plateau alternative on the corresponding side; both directly yield failure
+    of differentiability of du at t_c. Proof-route precision documented in lean/WHAT_TO_READ.md, lean/AUDIT_NOTES.md,
     and lean/PROOF_STEPS.tsv: in Lemma 3.3 (Dichotomy.lean), the Riesz-mass lower bound on the
     nucleating island is derived via 1D smooth radial mollification, centered polar Green
     identities, the elementary bathtub inequality, and a uniform clopen Harnack chain rather
@@ -169,7 +175,7 @@ alignment:
     lean: BlockiGreenRegistry.theorem_1_1_pointwise_failure_given_C1
     module: RegistryChallenge
     status: proved
-    note: Proves strict interiority of t_c(w_1), positive left curvature liminf, flat or vanishing right curvature, and failure of twice differentiability for every w_1 in B(0, 15/16) \ {0, q_*} under C^1(Omega_eta \ {0}).
+    note: Under C^1(Omega_eta \ {0}) and 0 < eta <= exp(-100), proves strict interiority of t_c(w_1), left difference-quotient liminf >= 1 / ((1 + s_0)^3 M(w_1)) along the trajectory tProfileEta eta (s_0 + delta) w_1 -> t_c- (delta -> 0+), either a right flat plateau of du on [t_c, t_c + eps] or a right zero limit along tProfileEta eta (s_0 - delta) w_1 -> t_c+ (delta -> 0+), and non-differentiability of du at t_c(w_1) for every w_1 in B(0, 15/16) \ {0, q_*}.
   - source: Theorem 1.1 Unconditional failure of interior C^2 regularity on contractible degree-4 domains Omega_eta in C^n (n >= 2)
     lean: BlockiGreenRegistry.theorem_1_1_contractible_not_C2
     module: RegistryChallenge
@@ -189,7 +195,7 @@ alignment:
     lean: BlockiGreenRegistry.theorem_1_2_part2_pointwise_failure_given_C1
     module: RegistryChallenge
     status: proved
-    note: Proves kappa(z) > 0, strict left curvature ceiling below 8*pi^2 / (pi^2 + 2)^3, and failure of twice differentiability at t_c(rho, theta) under C^1(Omega_exp \ {(1, 0)}).
+    note: Under IsAnnularCutoff chi and C^1(Omega_exp \ {(1, 0)}), proves kappa(z) > 0, strict ceiling (8*pi^2 / (pi^2 + 2)^3) / (1 + pi^2 * kappa(z)) < 8*pi^2 / (pi^2 + 2)^3, either a left flat plateau of du on [t_c - eps, t_c] or left difference-quotient limsup <= that ceiling along the trajectory tProfileExp chi (lambdaCrit + delta) rho theta -> t_c- (delta -> 0+), and non-differentiability of du at t_c(rho, theta).
   - source: Theorem 1.2(2) Unconditional failure of interior C^2 regularity on annular strictly pseudoconvex domain Omega_exp in C^2
     lean: BlockiGreenRegistry.theorem_1_2_part2_annular_not_C2
     module: RegistryChallenge

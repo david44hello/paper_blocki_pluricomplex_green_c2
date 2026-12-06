@@ -5,7 +5,7 @@ Target paper text: `p061_v1.02_6dafb39e.tex` (v1.02, 21 pp., Zenodo `10.5281/zen
 ## Scope & Axiom Summary
 
 - All 22 mapped declarations in `BlockiGreen.Paper.Statements` (listed in `CLAIM_MAP.tsv`) are proved from Lean's three standard axioms alone (`propext`, `Classical.choice`, `Quot.sound`), with zero custom axioms and zero `sorry` in `lean/BlockiGreen/` and `lean/RegistrySolution.lean` (14 declarations carry zero regularity hypotheses, including both headline non-$C^2$ theorems, cutoff existence, and Theorem 1.2(1); the 2 pointwise failure statements take an explicit `ContDiffOn ℝ 1` hypothesis and 6 intermediate lemmas in Lemmas 2.3–3.3 take an explicit `ContinuousOn` hypothesis, matching the paper).
-- `lean/RegistryChallenge.lean` (412 lines, 22.0 KiB, `module` mode, Mathlib-only imports) leaves the 6 flagship Theorem 1.1 and Theorem 1.2 proofs open (`sorry`) for Palomar `lake comparator` verification against `lean/RegistrySolution.lean`; `comparator/Challenge.lean` leaves all 22 library theorem proofs open (`sorry`) for `lake comparator` verification against `BlockiGreen`.
+- `lean/RegistryChallenge.lean` (424 lines, 23.0 KiB, `module` mode, Mathlib-only imports) leaves the 6 flagship Theorem 1.1 and Theorem 1.2 proofs open (`sorry`) for Palomar `lake comparator` verification against `lean/RegistrySolution.lean`; `comparator/Challenge.lean` leaves all 22 library theorem proofs open (`sorry`) for `lake comparator` verification against `BlockiGreen`.
 - Unmapped rows in `CLAIM_MAP.tsv`: Section 1 historical literature survey (lines 68–265) and Section 5 expository discussion / open questions (lines 1062–1077).
 
 ## Definition Fidelity Notes

@@ -296,11 +296,16 @@ noncomputable def tProfileExp (χ : ℝ → ℝ) (lam ρ θ : ℝ) : ℝ :=
 
 /-! ## Formal Statements of the 6 Flagship Results (Theorems 1.1 and 1.2) -/
 
-/-- Theorem 1.1 (pointwise failure given global `C¹` regularity, e.g. from Błocki 2000 or a
-`C²` assumption): for every `w₁ ∈ B(0, 15/16) \ {0, q_*}`, the critical point `t_c(w₁)` lies
-strictly inside `Ω_η \ {0}`, left difference quotients of `∂_t u(w₁, ·)` have strictly positive
-`liminf ≥ 1 / ((1 + s_0)³ M(w₁))`, while right behavior is either a flat plateau or tends to `0`;
-hence `t ↦ u(w₁, t)` is not twice differentiable at `t_c(w₁)`. -/
+/-- Theorem 1.1 (pointwise failure given `0 < η ≤ exp(-100)` and global `C¹` regularity on
+`Ω_η \ {0}`, e.g. from Błocki 2000 or a `C²` assumption): for `s₀ := sCritEta η ∈ (50, 2 log(1/η))`
+and the unique coincidence point `q_* ∈ B(1/3, η/2)`, for every `w₁ ∈ B(0, 15/16) \ {0, q_*}`,
+the critical height `t_c(w₁) < -Ψ_η(w₁)` lies in `Ω_η \ {0}`, the slice trajectory
+`δ ↦ tProfileEta η (s₀ + δ) w₁` tends to `t_c⁻` as `δ → 0⁺` with left difference-quotient
+`liminf ≥ 1 / ((1 + s₀)³ M(w₁))` along that trajectory `tProfileEta η (s₀ + δ) w₁`, and on the
+right either `du := deriv (uEta m η w₁)` has a flat plateau (`∃ ε > 0`, `du t = du t_c` on
+`[t_c, t_c + ε]`) or `δ ↦ tProfileEta η (s₀ - δ) w₁` tends to `t_c⁺` as `δ → 0⁺` with right
+difference quotient tending to `0` along that trajectory `tProfileEta η (s₀ - δ) w₁`; hence
+`du` is not differentiable at `t_c(w₁)`. -/
 theorem theorem_1_1_pointwise_failure_given_C1 (m : ℕ) (η : ℝ) (hη0 : 0 < η)
     (hη : η ≤ Real.exp (-100))
     (hC1 : ContDiffOn ℝ 1 (pluricomplexGreen (OmegaEta m η) 0) (OmegaEta m η \ {0})) :
@@ -329,10 +334,10 @@ theorem theorem_1_1_pointwise_failure_given_C1 (m : ℕ) (η : ℝ) (hη0 : 0 < 
         ¬ DifferentiableAt ℝ du tc := by
   sorry
 
-/-- Theorem 1.1 (unconditional headline theorem in every dimension `n = m + 2 ≥ 2`):
-`Ω_η` is a smoothly bounded, globally strictly plurisubharmonic, contractible (real-analytically
-diffeomorphic to `B^{m+2}`) degree-4 real-algebraic domain whose single-pole pluricomplex Green
-function `g_{Ω_η}(·, 0)` fails to belong to `C²(Ω_η \ {0})`. -/
+/-- Theorem 1.1 (unconditional headline theorem in every dimension `n = m + 2 ≥ 2` for
+`0 < η ≤ exp(-100)`): `Ω_η` is a bounded, smoothly bounded, globally strictly plurisubharmonic,
+contractible (real-analytically diffeomorphic to `B^{m+2}`) degree-4 real-algebraic domain whose
+single-pole pluricomplex Green function `g_{Ω_η}(·, 0)` fails to belong to `C²(Ω_η \ {0})`. -/
 theorem theorem_1_1_contractible_not_C2 (m : ℕ) (η : ℝ) (hη0 : 0 < η)
     (hη : η ≤ Real.exp (-100)) :
     (∀ w ∈ OmegaEta m η, ‖w 0‖ < 1 ∧ fiberNorm w < η⁻¹) ∧
@@ -355,7 +360,8 @@ theorem theorem_1_2_chi_exists :
   sorry
 
 /-- Theorem 1.2(1) (unconditional explicit Lambert-`W` formula and right curvature limit):
-for every `z = ρ + iθ ∈ B(0, π) \ {0}`, `t_c(ρ, θ) < -ρ²/2`, the interior hypersurface `Σ_c` lies
+for every even `C^∞` cutoff `χ` satisfying `IsAnnularCutoff χ` and every
+`z = ρ + iθ ∈ B(0, π) \ {0}`, `t_c(ρ, θ) < -ρ²/2`, the interior hypersurface `Σ_c` lies
 strictly inside `Ω_exp \ {(1, 0)}`, `u(ρ, θ, ·)` is continuous on `[t_c, -ρ²/2)`, real-analytic on
 `(t_c, -ρ²/2)`, explicitly determined by the unique Lambert-`W` root `λ ∈ ((ρ²+θ²)/2, π²/2]`, and
 satisfies `lim_{t → t_c⁺} ∂_{tt} u(ρ, θ, t) = 8 π² / (π² + 2)³`. -/
@@ -376,9 +382,15 @@ theorem theorem_1_2_part1_explicit_formula_and_curvature (χ : ℝ → ℝ) (hχ
       (𝓝 (8 * Real.pi ^ 2 / (Real.pi ^ 2 + 2) ^ 3)) := by
   sorry
 
-/-- Theorem 1.2(2) (pointwise failure given global `C¹` regularity, e.g. from Błocki 2000 or a
-`C²` assumption): quantitative left curvature ceiling strictly below `8 π² / (π² + 2)³` and failure
-of twice differentiability at `t_c(ρ, θ)` for every `z = ρ + iθ ∈ B(0, π) \ {0}`. -/
+/-- Theorem 1.2(2) (pointwise failure given `IsAnnularCutoff χ` and global `C¹` regularity on
+`Ω_exp \ {(1, 0)}`, e.g. from Błocki 2000 or a `C²` assumption): for every
+`z = ρ + iθ ∈ B(0, π) \ {0}`, `κ(z) > 0` gives a strict ceiling
+`(8 π² / (π² + 2)³) · (1 / (1 + π² κ(z))) < 8 π² / (π² + 2)³`, and on the left of `t_c(ρ, θ)`
+either `du := deriv (uExp χ ρ θ)` has a flat plateau (`∃ ε > 0`, `du t = du t_c` on
+`[t_c - ε, t_c]`) or the trajectory `δ ↦ tProfileExp χ (lambdaCrit + δ) ρ θ` tends to `t_c⁻` as
+`δ → 0⁺` with left difference-quotient `limsup` along `tProfileExp χ (lambdaCrit + δ) ρ θ`
+at most `(8 π² / (π² + 2)³) · (1 / (1 + π² κ(z)))`; hence `du` is not differentiable at
+`t_c(ρ, θ)`. -/
 theorem theorem_1_2_part2_pointwise_failure_given_C1 (χ : ℝ → ℝ) (hχ : IsAnnularCutoff χ)
     (hC1 : ContDiffOn ℝ 1 (pluricomplexGreen (OmegaExp χ) poleExp) (OmegaExp χ \ {poleExp}))
     (ρ θ : ℝ) (hz0 : (ρ : ℂ) + (θ : ℂ) * Complex.I ≠ 0)
