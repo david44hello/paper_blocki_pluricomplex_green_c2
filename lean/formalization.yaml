@@ -1,0 +1,197 @@
+version: v0.4
+project:
+  name: Single-Pole Pluricomplex Green Functions Need Not Be Interior C^2 on Strictly Pseudoconvex Domains
+  description: >-
+    This formalization proves in Lean 4 from Lean's three standard axioms alone (propext,
+    Classical.choice, Quot.sound), with zero custom axioms and zero sorry in lean/BlockiGreen/
+    and lean/RegistrySolution.lean, both main theorems of the paper (6 flagship declarations
+    compared directly in lean/RegistryChallenge.lean and lean/RegistrySolution.lean, backed by
+    the full 22-declaration library BlockiGreen.Paper.Statements): (1) Theorem 1.1 in every
+    complex dimension n = m + 2 >= 2, proving unconditionally (zero regularity hypotheses) that
+    the bounded, smoothly bounded, globally strictly plurisubharmonic, contractible
+    (real-analytically diffeomorphic to B^{m+2}) degree-4 real-algebraic Hartogs domain
+    Omega_eta (0 < eta <= exp(-100)) has single-pole pluricomplex Green function
+    g_{Omega_eta}(., 0) outside C^2(Omega_eta \ {0}), together with the quantitative pointwise
+    failure along the interior hypersurface under an explicit ContDiffOn R 1 (C^1) hypothesis
+    on g_{Omega_eta}(., 0); and (2) Theorem 1.2 in C^2, proving unconditionally (zero
+    regularity hypotheses) the existence of an even smooth cutoff chi, the explicit Lambert-W
+    formula and exact right second-derivative limit 8*pi^2 / (pi^2 + 2)^3 above Sigma_c on the
+    smoothly bounded strictly pseudoconvex annular Hartogs domain Omega_exp, and failure of
+    g_{Omega_exp}(., (1, 0)) to belong to C^2(Omega_exp \ {(1, 0)}), together with the
+    quantitative Mobius-sector pointwise curvature ceiling along Sigma_c under an explicit
+    ContDiffOn R 1 (C^1) hypothesis on g_{Omega_exp}(., (1, 0)). All supporting numbered
+    results of the paper (Proposition 2.1, Lemmas 2.2-2.3, and Lemmas 3.1-3.3, including
+    self-contained Lean proofs of Kiselman's minimum principle and Fenchel-Moreau duality) are
+    likewise proved from Lean's three standard axioms alone in BlockiGreen.Paper.Statements
+    (with Lemmas 2.3(2)-(3), 3.1(3)-(4), 3.2, and 3.3 carrying the paper's explicit
+    ContinuousOn hypothesis on g_{Omega_eta}(., 0), supplied either by the C^2 contradiction
+    hypothesis or by Blocki's 2000 C^{1,1} theorem).
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.CV
+  - math.AP
+  msc2020:
+  - 32U35
+  - 32U05
+  - 32T15
+  - 35J96
+sources:
+- title: Single-pole pluricomplex Green functions need not be interior C^2 on strictly pseudoconvex domains
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24886215
+  type: paper
+  location: https://zenodo.org/records/24886216
+  relationship: formalizes
+- title: Open problems in pluripotential theory
+  authors:
+  - Slawomir Dinew
+  - Vincent Guedj
+  - Ahmed Zeriahi
+  id: 10.1080/17476933.2015.1121481
+  type: paper
+  location: https://arxiv.org/abs/1511.00705
+  relationship: background
+  note: Poses the interior C^2 regularity question for single-pole pluricomplex Green functions on smoothly bounded strictly pseudoconvex domains as Question 28 (attributed to Z. Blocki).
+- title: Two counterexamples concerning the pluri-complex Green function in C^n
+  authors:
+  - Eric Bedford
+  - Jean-Pierre Demailly
+  id: 10.1512/iumj.1988.37.37039
+  type: paper
+  relationship: background
+  note: Boundary C^2 counterexample motivating the thirty-eight-year interior C^2 regularity problem.
+- title: The C^{1,1} regularity of the pluricomplex Green function
+  authors:
+  - Zbigniew Blocki
+  id: 10.1307/mmj/1030132530
+  type: paper
+  relationship: background
+  note: Establishes interior C^{1,1} regularity on smoothly bounded strictly pseudoconvex domains (complementing Guan's 1998/2000 global C^{1,1} theorem). Not assumed in the unconditional headline theorems (theorem_1_1_contractible_not_C2, theorem_1_2_chi_exists, theorem_1_2_part1_explicit_formula_and_curvature, theorem_1_2_part2_annular_not_C2); supplies the explicit ContDiffOn R 1 (C^1) or ContinuousOn (C^0) hypothesis if one invokes the pointwise hypersurface failure statements (theorem_1_1_pointwise_failure_given_C1, theorem_1_2_part2_pointwise_failure_given_C1) or companion Lemmas 2.3-3.3 directly.
+- title: La metrique de Kobayashi et la representation des domaines sur la boule
+  authors:
+  - Laszlo Lempert
+  id: 10.24033/bsmf.1948
+  type: paper
+  location: https://www.numdam.org/articles/10.24033/bsmf.1948/
+  relationship: background
+  note: Establishes interior C^infinity regularity of the single-pole pluricomplex Green function on strictly convex domains.
+- title: The partial Legendre transformation for plurisubharmonic functions
+  authors:
+  - Christer O. Kiselman
+  id: 10.1007/BF01403083
+  type: paper
+  relationship: background
+  note: Classical partial Legendre minimum principle for Hartogs-invariant plurisubharmonic functions; proved directly in Lean for the domains used here.
+status:
+  scope: >-
+    Formalizes the v1.02 paper (Zenodo 10.5281/zenodo.24886215, 21 pp.) in Lean 4.35.0 from
+    Lean's three standard axioms alone (propext, Classical.choice, Quot.sound), with zero
+    custom axioms and zero sorry anywhere in lean/BlockiGreen/ or lean/RegistrySolution.lean.
+    The self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 412 lines /
+    22.0 KiB, namespace BlockiGreenRegistry) compares the 6 flagship Theorem 1.1 and Theorem
+    1.2 declarations directly against lean/RegistrySolution.lean (each discharged in one line
+    from BlockiGreen.Paper.Statements): four are proved with zero regularity hypotheses
+    (theorem_1_1_contractible_not_C2, theorem_1_2_chi_exists,
+    theorem_1_2_part1_explicit_formula_and_curvature, theorem_1_2_part2_annular_not_C2), while
+    the two quantitative pointwise hypersurface failure statements
+    (theorem_1_1_pointwise_failure_given_C1, theorem_1_2_part2_pointwise_failure_given_C1)
+    carry the paper's explicit ContDiffOn R 1 (C^1) hypothesis on g_Omega(., w). The companion
+    library BlockiGreen.Paper.Statements and 22-target comparator under comparator/ additionally
+    prove and compare all 16 supporting numbered results (Proposition 2.1, Lemmas 2.2-2.3,
+    Lemmas 3.1-3.3, and Theorem 1.2 Steps 1-2; among these, 10 carry zero regularity hypotheses
+    and 6 intermediate lemmas -- Lemmas 2.3(2)-(3), 3.1(3)-(4), 3.2, and 3.3 -- carry the
+    paper's explicit ContinuousOn hypothesis on g_{Omega_eta}(., 0)). Explicitly NOT formalized
+    in Lean: historical literature background in Section 1 and concluding discussion / open
+    questions in Section 5.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, Google Gemini sessions authored the Lean 4 formalization,
+      proof modules, and audit scripts; a separate Google Gemini session independently audited
+      definitions and statements against the paper and ran cold builds, multi-kernel replay,
+      and comparator verification; and a separate Google Gemini reader session independently
+      audited statement fidelity against the paper. Thus the same public model family (Google
+      Gemini) was used across authoring and independent audit, strictly separated into distinct
+      sessions with no shared authoring role.
+fidelity:
+  divergences: >-
+    None on any of the 6 compared flagship declarations or the 16 companion declarations in
+    BlockiGreen.Paper.Statements. Both unconditional headline theorems
+    (theorem_1_1_contractible_not_C2 and theorem_1_2_part2_annular_not_C2), cutoff existence
+    (theorem_1_2_chi_exists), and Theorem 1.2(1)
+    (theorem_1_2_part1_explicit_formula_and_curvature) carry zero regularity hypotheses because
+    C^2 regularity already implies C^1 regularity, so Blocki's (2000) C^{1,1} theorem is not
+    needed to refute C^2; the two pointwise failure statements
+    (theorem_1_1_pointwise_failure_given_C1 and theorem_1_2_part2_pointwise_failure_given_C1)
+    carry an explicit ContDiffOn R 1 hypothesis matching the paper's pointwise curvature-gap
+    statements. Proof-route precision documented in lean/WHAT_TO_READ.md, lean/AUDIT_NOTES.md,
+    and lean/PROOF_STEPS.tsv: in Lemma 3.3 (Dichotomy.lean), the Riesz-mass lower bound on the
+    nucleating island is derived via 1D smooth radial mollification, centered polar Green
+    identities, the elementary bathtub inequality, and a uniform clopen Harnack chain rather
+    than invoking abstract distributional Besicovitch differentiation.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    An independent verifier executed cold bash scripts/check.sh from empty (2,954 jobs, 15m54s,
+    3.09 GiB peak RSS, 0 errors, 0 warnings, 22/22 standard axioms alone), cold RegistrySolution
+    build (0 warnings), independent axiom and elaborated-type probes (strictly propext,
+    Classical.choice, Quot.sound), whole-library kernel_replay.sh (17 declaration-bearing
+    modules plus 1 declaration-free parent and leanchecker RegistrySolution, 483/483 safe names,
+    54,819 declaration records, 480,961,566 bytes, 6/6 configured export checkers accepted:
+    leanchecker, leanchecker-paranoid, lean4lean 54,816 decls, bundled nanoda 56,870 decls,
+    con-leche 54,819 decls, con-ron 54,819 decls), separate standalone nanoda 0.4.32 run on the
+    retained export (56,870 declarations, zero errors), 3-mode 6-target lake comparator on
+    RegistryChallenge vs RegistrySolution (standard, 6-kernel --paranoid, external nanoda
+    0.4.32), 3-mode 22-target lake comparator on comparator/Challenge.lean vs BlockiGreen
+    (standard, 6-kernel --paranoid, external nanoda 0.4.32), and a mutated-definition negative
+    control changing lambdaCrit from pi^2/2 to pi^2/3 (properly refused, exit 1). An independent
+    reader verified all trust-surface definitions, all 22 declarations, live source DOIs, and
+    verifier receipts against v1.02 (Zenodo 10.5281/zenodo.24886215, 21 pp.).
+alignment:
+  namespace: BlockiGreenRegistry
+  statements:
+  - source: Theorem 1.1 Pointwise failure of twice differentiability given C^1 regularity
+    lean: BlockiGreenRegistry.theorem_1_1_pointwise_failure_given_C1
+    module: RegistryChallenge
+    status: proved
+    note: Proves strict interiority of t_c(w_1), positive left curvature liminf, flat or vanishing right curvature, and failure of twice differentiability for every w_1 in B(0, 15/16) \ {0, q_*} under C^1(Omega_eta \ {0}).
+  - source: Theorem 1.1 Unconditional failure of interior C^2 regularity on contractible degree-4 domains Omega_eta in C^n (n >= 2)
+    lean: BlockiGreenRegistry.theorem_1_1_contractible_not_C2
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional headline theorem in every dimension n = m + 2 >= 2 from Lean's three standard axioms alone (zero regularity hypotheses).
+  - source: Theorem 1.2 Existence of even smooth annular cutoff chi
+    lean: BlockiGreenRegistry.theorem_1_2_chi_exists
+    module: RegistryChallenge
+    status: proved
+    note: Explicit non-vacuity witness for IsAnnularCutoff chi (zero regularity hypotheses).
+  - source: Theorem 1.2(1) Explicit Lambert-W Green function formula and exact right curvature limit
+    lean: BlockiGreenRegistry.theorem_1_2_part1_explicit_formula_and_curvature
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional explicit Lambert-W formula on [t_c, -rho^2/2), real-analyticity on (t_c, -rho^2/2), and exact limit 8*pi^2 / (pi^2 + 2)^3 as t -> t_c+ (zero regularity hypotheses).
+  - source: Theorem 1.2(2) Quantitative pointwise failure on Omega_exp given C^1 regularity
+    lean: BlockiGreenRegistry.theorem_1_2_part2_pointwise_failure_given_C1
+    module: RegistryChallenge
+    status: proved
+    note: Proves kappa(z) > 0, strict left curvature ceiling below 8*pi^2 / (pi^2 + 2)^3, and failure of twice differentiability at t_c(rho, theta) under C^1(Omega_exp \ {(1, 0)}).
+  - source: Theorem 1.2(2) Unconditional failure of interior C^2 regularity on annular strictly pseudoconvex domain Omega_exp in C^2
+    lean: BlockiGreenRegistry.theorem_1_2_part2_annular_not_C2
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional headline annular theorem in C^2 from Lean's three standard axioms alone (zero regularity hypotheses).
