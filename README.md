@@ -6,6 +6,7 @@ Author: Dave Goel
 
 This paper resolves Question 28 of Z. Blocki (in Dinew, Guedj, and Zeriahi, 2016) by constructing explicit smoothly bounded, contractible, degree-4 real-algebraic strictly pseudoconvex Hartogs domains in every dimension $n \ge 2$ whose single-pole pluricomplex Green functions fail to be interior $C^2$, together with an explicit annular counterexample in $\mathbb{C}^2$.
 
+- **Hexagon Math:** https://hexagonmath.org/2612.00645
 - **Zenodo (all versions):** https://doi.org/10.5281/zenodo.24886215
 - **Zenodo (v2.00):** https://doi.org/10.5281/zenodo.24912404
 - **Paper PDF (v2.00, 21 pages):** [paper/Goel_blocki_pluricomplex_green_c2_v2.00.pdf](paper/Goel_blocki_pluricomplex_green_c2_v2.00.pdf)
