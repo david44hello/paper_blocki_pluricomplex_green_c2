@@ -1,0 +1,19 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "BlockiGreenRegistry.theorem_1_1_pointwise_failure_given_C1",
+    "BlockiGreenRegistry.theorem_1_1_contractible_not_C2",
+    "BlockiGreenRegistry.theorem_1_2_chi_exists",
+    "BlockiGreenRegistry.theorem_1_2_part1_explicit_formula_and_curvature",
+    "BlockiGreenRegistry.theorem_1_2_part2_pointwise_failure_given_C1",
+    "BlockiGreenRegistry.theorem_1_2_part2_annular_not_C2"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

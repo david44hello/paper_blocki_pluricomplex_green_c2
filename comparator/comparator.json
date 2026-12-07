@@ -1,0 +1,35 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "BlockiGreen",
+  "theorem_names": [
+    "BlockiGreen.prop_2_1_bounded_contractible",
+    "BlockiGreen.prop_2_1_smooth_boundary",
+    "BlockiGreen.prop_2_1_strictly_psh_and_laplacian",
+    "BlockiGreen.lemma_2_2_boundary_barrier",
+    "BlockiGreen.lemma_2_2_kiselman_legendre_duality",
+    "BlockiGreen.lemma_2_3_compact_containment",
+    "BlockiGreen.lemma_2_3_monotonicity_continuity_harmonicity",
+    "BlockiGreen.lemma_2_3_sandwich_inequality",
+    "BlockiGreen.lemma_3_1_uniform_barriers_and_separation",
+    "BlockiGreen.lemma_3_1_global_lower_competitor",
+    "BlockiGreen.lemma_3_1_critical_s0_and_harmonicity",
+    "BlockiGreen.lemma_3_1_uniqueness_and_polarity",
+    "BlockiGreen.lemma_3_2_dilation_competitor_and_bound",
+    "BlockiGreen.lemma_3_3_right_difference_dichotomy",
+    "BlockiGreen.theorem_1_1_pointwise_failure_given_C1",
+    "BlockiGreen.theorem_1_1_contractible_not_C2",
+    "BlockiGreen.theorem_1_2_chi_exists",
+    "BlockiGreen.theorem_1_2_step1_smooth_strictly_psc",
+    "BlockiGreen.theorem_1_2_step2_duality_and_cover_envelope",
+    "BlockiGreen.theorem_1_2_part1_explicit_formula_and_curvature",
+    "BlockiGreen.theorem_1_2_part2_pointwise_failure_given_C1",
+    "BlockiGreen.theorem_1_2_part2_annular_not_C2"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
