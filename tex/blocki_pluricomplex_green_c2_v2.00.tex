@@ -56,13 +56,13 @@
 
 \title{Single-pole pluricomplex Green functions need not be interior $C^2$\\on strictly pseudoconvex domains}
 \author{Dave Goel}
-\date{First version: December 5, 2026. This version: December 5, 2026.}
+\date{First version: December 5, 2026. This version (2.00): December 6, 2026.}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-On any smoothly bounded strictly pseudoconvex domain $\Omega \subset \C^n$ ($n \ge 2$), the single-pole pluricomplex Green function $g_\Omega(\cdot, w)$ belongs to $C^{1,1}(\Omega \setminus \{w\})$, and is $C^\infty$ away from $w$ on strictly convex domains. Whether $g_\Omega(\cdot, w)$ can fail to be $C^2$ in the interior has been open for thirty-eight years since Bedford and Demailly's boundary counterexample (1988), and was posed as Question~28 by Z.~B\l ocki in Dinew, Guedj, and Zeriahi (2016). We show that it can, in every dimension $n \ge 2$. We construct an explicit family of smoothly bounded, contractible (real-analytically diffeomorphic to the unit ball), degree-$4$ real-algebraic strictly pseudoconvex Hartogs domains whose single-pole Green functions at the origin fail to be twice differentiable along an interior hypersurface. We also construct an annular counterexample in $\C^2$ whose Green function is given explicitly (via the Lambert~$W$ equation) for fiber radii above its interior singularity hypersurface. Both proofs are elementary, self-contained, and avoid free-boundary PDE regularity theory by reducing via Kiselman--Legendre duality to planar obstacle and Hele--Shaw transitions.
+On any smoothly bounded strictly pseudoconvex domain $\Omega \subset \C^n$ ($n \ge 2$), the single-pole pluricomplex Green function $g_\Omega(\cdot, w)$ belongs to $C^{1,1}(\Omega \setminus \{w\})$, and is $C^\infty$ away from $w$ on strictly convex domains. Whether $g_\Omega(\cdot, w)$ can fail to be $C^2$ in the interior has been open for thirty-eight years since Bedford and Demailly's boundary counterexample (1988), and was posed as Question~28 by Z.~B\l ocki in Dinew, Guedj, and Zeriahi (2016). We answer B\l ocki's question affirmatively. In every dimension $n \ge 2$, we construct an explicit family of smoothly bounded, contractible (real-analytically diffeomorphic to the unit ball), degree-$4$ real-algebraic strictly pseudoconvex Hartogs domains whose single-pole Green functions at the origin fail to be twice differentiable along an interior hypersurface. We also construct an annular counterexample in $\C^2$ whose Green function is given explicitly (via the Lambert~$W$ equation) for fiber radii above its interior singularity hypersurface. Both proofs are elementary, self-contained, and avoid free-boundary PDE regularity theory by reducing via Kiselman--Legendre duality to planar obstacle and Hele--Shaw transitions. The main results are verified in Lean.\footnote{Theorems~1.1 and~1.2 (pointwise curvature bounds along $\Sigma_c$ assume $C^1$ regularity as in the paper) are proved in Lean~4 from Lean's three standard axioms alone, checked with lake comparator using nanoda 0.4.32, and registered on Palomar (\url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000084&version=1}); Proposition~2.1 and Lemmas~2.2--3.3 are likewise proved and comparator-checked in the linked Lean source: \url{https://github.com/david44hello/paper_blocki_pluricomplex_green_c2/tree/v2.00/lean}}
 \end{abstract}
 
 \section{Introduction}
@@ -117,7 +117,7 @@ On any smoothly bounded strictly pseudoconvex domain $\Omega \subset \C^n$ ($n \
   \draw[red!58!black, line width=1.25pt] (0.72, 0.13) -- (0.90, -0.05) (0.72, -0.05) -- (0.90, 0.13);
   \node[font=\tiny\bfseries, text=red!60!black, anchor=south west] at (0.76, 0.16) {$\partial\Omega$};
 \end{scope}
-\node[sub, text width=2.58cm] at (4.225, 7.94) {Bedford--Demailly (1988);\\[-1pt]Guan (1998, 2000): $C^{1,1}$};
+\node[sub, text width=2.58cm] at (4.225, 8.05) {Bedford--Demailly (1988);\\[-1pt]Guan (1998, 2000): $C^{1,1}$};
 
 \draw[priorfail] (5.80, 7.35) rectangle (8.45, 11.20);
 \node[fill=red!12!white, draw=red!38!white, text=red!62!black, rounded corners=1.5pt, font=\scriptsize\bfseries, inner xsep=3.5pt, inner ysep=1.6pt]
@@ -253,7 +253,7 @@ In one complex variable, the classical Dirichlet Green function of any smoothly 
 \]
 It is a maximal plurisubharmonic function on $\Omega \setminus \{w\}$ solving the degenerate homogeneous complex Monge--Amp\`ere (HCMA) equation $(dd^c g_\Omega)^n = 0$ on $\Omega \setminus \{w\}$ in the sense of Bedford--Taylor~\cite{BedfordTaylor1976} and $(dd^c g_\Omega)^n = (2\pi)^n \delta_w$ globally across the pole in the sense of Demailly~\cite{Demailly1987} (with $d^c := i(\bar{\partial} - \partial)$, so $dd^c = 2i\partial\bar{\partial}$), with zero boundary values on $\partial\Omega$, and plays a central role across pluripotential theory, invariant metrics, and complex geometry~\cite{Klimek1991,JarnickiPflug2013,GuedjZeriahi2017}.
 
-Determining the optimal regularity of $g_\Omega(\cdot, w)$ on smoothly bounded strictly pseudoconvex domains has been a benchmark problem for nearly four decades. On any smoothly bounded strictly \emph{convex} domain, Lempert~\cite{Lempert1981} proved that $g_\Omega(\cdot, w)$ is $C^\infty$ up to the boundary away from $w$. In 1988, Bedford and Demailly~\cite{BedfordDemailly1988} showed that convexity is essential for global $C^2$ regularity: they constructed a smoothly bounded strictly pseudoconvex domain in $\C^2$ whose single-pole Green function fails to be $C^2$ up to the boundary, leaving interior regularity completely open. A decade later, Guan~\cite{Guan1998} (1998, 2000) proved global $C^{1,1}(\overline{\Omega} \setminus \{w\})$ regularity and B\l ocki~\cite{Blocki2000} established interior $C^{1,1}(\Omega \setminus \{w\})$ regularity on all smoothly bounded strictly pseudoconvex domains (with new PDE proofs of this $C^{1,1}$ threshold still appearing; see e.g.~\cite{GaoMaYuZhang2026}). Around the same time, Edigarian and Zwonek~\cite{EdigarianZwonek1998} and Coman~\cite{Coman2000} computed the \emph{two-pole} pluricomplex Green function on the unit ball $\B^n$ explicitly and proved that it is $C^{1,1}$ but not $C^2$ in the interior.
+Determining the optimal regularity of $g_\Omega(\cdot, w)$ on smoothly bounded strictly pseudoconvex domains has been a benchmark problem for nearly four decades. On any smoothly bounded strictly \emph{convex} domain, Lempert~\cite{Lempert1981} proved that $g_\Omega(\cdot, w)$ is $C^\infty$ up to the boundary away from $w$. In 1988, Bedford and Demailly~\cite{BedfordDemailly1988} showed that convexity is essential for global $C^2$ regularity: they constructed a smoothly bounded strictly pseudoconvex domain in $\C^2$ whose single-pole Green function fails to be $C^2$ up to the boundary, leaving interior regularity completely open. A decade later, Guan~\cite{Guan1998} (1998, 2000) proved global $C^{1,1}(\overline{\Omega} \setminus \{w\})$ regularity and B\l ocki~\cite{Blocki2000} established interior $C^{1,1}(\Omega \setminus \{w\})$ regularity on all smoothly bounded strictly pseudoconvex domains (with new PDE proofs of this $C^{1,1}$ threshold still appearing; see e.g.~\cite{GaoMaYuZhang2026}). Around the same time, Edigarian and Zwonek~\cite{EdigarianZwonek1998} (on $\B^2$) and Coman~\cite{Coman2000} (on $\B^n$, $n \ge 2$) computed the \emph{two-pole} pluricomplex Green function on the unit ball explicitly and proved that it is $C^{1,1}$ but not $C^2$ in the interior.
 
 Whether a \emph{single-pole} pluricomplex Green function can ever fail to be $C^2$ in the \emph{interior} remained open for thirty-eight years. In the standard community problem list of Dinew, Guedj, and Zeriahi~\cite[Section~3.7, Question~28]{DinewGuedjZeriahi2016}, Z.~B\l ocki posed the question verbatim:
 \begin{quote}
@@ -392,7 +392,7 @@ For every $n \ge 2$ and every $\eta > 0$:
 \begin{proof}
 (1) Since $\tilde{\rho}_\eta < 0$ implies $|w_1|^2 < 1$ and $\eta^2\|w'\|^2 < 1$, $\Omega_\eta$ is bounded. The positive factor $S(w_1) := \sqrt{|w_1 - \frac{1}{3}|^2 + \eta^2} \ge \eta > 0$ is real-analytic on $\C$, so $(w_1, w') \mapsto (w_1, S(w_1)w')$ has real-analytic inverse $(z_1, z') \mapsto (z_1, z'/S(z_1))$ and maps $\Omega_\eta$ bijectively onto $\{|z_1|^2 + \|z'\|^2 < 1\} = \B^n$.
 
-(2) On $\{\tilde{\rho}_\eta = 0\}$: if $w' \neq 0$, then $\partial_{w'}\tilde{\rho}_\eta = \bar{w}'(|w_1 - \frac{1}{3}|^2 + \eta^2) \neq 0$; if $w' = 0$, then $|w_1| = 1$ and $\partial_{w_1}\tilde{\rho}_\eta = \bar{w}_1 \neq 0$.
+(2) On $\{\tilde{\rho}_\eta = 0\}$: if $w' \neq 0$, then $\partial_{w'}\,\tilde{\rho}_\eta = \bar{w}'(|w_1 - \frac{1}{3}|^2 + \eta^2) \neq 0$; if $w' = 0$, then $|w_1| = 1$ and $\partial_{w_1}\tilde{\rho}_\eta = \bar{w}_1 \neq 0$.
 
 (3) With the convention $(H_{\C}(\tilde{\rho}_\eta))_{ab} := \frac{\partial^2\tilde{\rho}_\eta}{\partial w_a \partial \bar{w}_b}$ and column vector $w' \in \C^{n-1}$, the complex Hessian of $\tilde{\rho}_\eta$ at any $(w_1, w') \in \C \times \C^{n-1}$ is the $n \times n$ Hermitian block matrix
 \[
@@ -587,8 +587,8 @@ Figure~\ref{fig:island} illustrates the planar geometry driving Theorem~\ref{thm
   \node[font=\scriptsize\bfseries, text=blue!75!black, anchor=west, align=left] at (0.520, 1.19) {$F_{s_0}$ (touches\\[-1pt]$0$ only at $q_*$)};
   \draw[-{Stealth[length=4pt]}, blue!75!black, line width=0.65pt] (0.535, 1.12) -- (0.495, 1.05);
 
-  \node[font=\scriptsize\bfseries, text=red!78!black, anchor=east] at (0.482, 0.38) {$F_{s_0-\delta}$};
-  \draw[-{Stealth[length=4pt]}, red!78!black, line width=0.65pt] (0.44, 0.345) -- (0.42, 0.305);
+  \node[font=\scriptsize\bfseries, text=red!78!black, anchor=east] at (0.476, 0.445) {$F_{s_0-\delta}$};
+  \draw[-{Stealth[length=4pt]}, red!78!black, line width=0.65pt] (0.435, 0.405) -- (0.418, 0.312);
 
   \node[font=\tiny\bfseries, text=teal!70!black, align=left, anchor=west] at (0.506, 0.425)
     {strict\\[-0.5pt]gap at\\[1.5pt]$x\!=\!\tfrac{1}{2}$};
@@ -689,7 +689,7 @@ in the sense of distributions on $\{\frac{3}{4} < |z| < 1\}$. Thus $U_2 \in \SH(
   r|\nabla h(z)| &\le 1.415(2.15 + 0.065 s_0) < 3.06 + 0.092 s_0, \\
   r\partial_r W_{s_0}(z) &= s_0 + r\partial_r h(z) \ge 0.908 s_0 - 3.06 > 42.3
 \end{align*}
-(for $s_0 > 50$). Meanwhile, on $|z| = \frac{3}{4}$, $r\partial_r\Psi_\eta(z) \le \frac{9/16}{7/16} + \frac{(3/4)(3/4 + 1/3)}{(5/12)^2} < 6.0$. Thus $r\partial_r(W_{s_0} - \Psi_\eta) > 36$ on $|z| = \frac{3}{4}$, while $W_{s_0} - \Psi_\eta < 0$. Expanding $U_2 - U_1$ on $|z| = \frac{3}{4}$ (where $W_{s_0}, \Psi_\eta$ are $C^\infty$) yields
+(for $s_0 > 50$). Meanwhile, on $|z| = \frac{3}{4}$, $r\partial_r\Psi_\eta(z) \le \frac{9/16}{7/16} + \frac{(3/4)(3/4 + 1/3)}{(5/12)^2} < 6.0$. Thus $r\partial_r(W_{s_0} - \Psi_\eta) > 36$ on $|z| = \frac{3}{4}$, while $W_{s_0} - \Psi_\eta < 0$. Substituting the first-order radial expansion $(W_{s_0} - \Psi_\eta)(\lambda z) = (W_{s_0} - \Psi_\eta)(z) - \delta\, r\partial_r(W_{s_0} - \Psi_\eta)(z) + O(\delta^2)$ (valid on $|z| = \frac{3}{4}$, where $W_{s_0}$ and $\Psi_\eta$ are $C^\infty$) into $U_2 - U_1$ yields
 \begin{align*}
   U_2(z) - U_1(z)
   &= \delta\!\left[\frac{W_{s_0}(z) - \Psi_\eta(z)}{s_0} - r\partial_r(W_{s_0} - \Psi_\eta)(z) - \log\!\left(\tfrac{3}{4}\right) + 1\right] + O(\delta^2) \\
@@ -800,8 +800,7 @@ Meanwhile $\Delta t_- \ge 0$ (since $s \mapsto t(s)$ is non-increasing by convex
 \begin{aligned}
   \liminf_{\delta \to 0^+} \frac{\partial_t u(w_1, t_c) - \partial_t u(w_1, t(s_0 + \delta))}{t_c - t(s_0 + \delta)}
   &= \liminf_{\delta \to 0^+} \frac{\Delta\alpha_-}{\Delta t_-} \\
-  &\ge \lim_{\delta \to 0^+} \frac{1}{(1+s_0)(1+s_0+\delta)^2 M(w_1)}
-  = \frac{1}{(1 + s_0)^3 M(w_1)} > 0.
+  &\ge \frac{1}{(1 + s_0)^3 M(w_1)} > 0.
 \end{aligned}
 \end{equation}
 
@@ -883,8 +882,8 @@ We now turn to the annular domain $\Omega_{\mathrm{exp}} \subset \C^2$ defined i
   \node[font=\scriptsize, text=teal!70!black, anchor=east, align=right] at (-3.55, -0.5) {$B(0,\pi)$\\[-1pt]\tiny($\lambda{=}\lambda_c$)};
   \draw[-{Stealth[length=4pt]}, teal!70!black, line width=0.65pt] (-3.55, -0.4) -- (-3.15, -0.2);
 
-  \node[font=\scriptsize, text=blue!65!black, anchor=west, align=left] at (3.25, -8.9) {$B(-2\pi i,$\\[-1pt]$R_\delta)$};
-  \draw[-{Stealth[length=4pt]}, blue!65!black, line width=0.6pt] (3.25, -8.5) -- (2.72, -8.1);
+  \node[font=\scriptsize, text=blue!65!black, anchor=west, align=left] at (2.35, -9.20) {$B(-2\pi i,$\\[-1pt]$R_\delta)$};
+  \draw[-{Stealth[length=4pt]}, blue!65!black, line width=0.6pt] (2.30, -8.95) -- (1.92, -8.72);
 \end{scope}
 
 \begin{scope}[shift={(5.10, 1.65)}]
@@ -976,7 +975,7 @@ Furthermore, $\overline{\Omega_\lambda} \Subset A$ holds for every $\lambda > 0$
   u(\rho, \theta, t) - \alpha t \;\ge\; C\, r(w_1, e^t) - \alpha(s - \phi(\rho))
   \;\ge\; \bigl(2C(1 - \chi(\rho)) - \alpha\bigr) s + \alpha\phi(\rho) \;\ge\; \alpha\phi(\rho)
 \]
-whenever $2C(1 - \chi(\rho)) \le \alpha$ (which holds on collars near $|\rho| = 7$ since $\chi(\pm 7) = 1$). Taking $\inf_{t < -\phi(\rho)}$ forces $W_\lambda(w_1) = \phi(\rho)$ near $|\rho| = 7$, so $\overline{\Omega_\lambda} \Subset A$. Under $g_{\Omega_{\mathrm{exp}}}(\cdot, (1, 0)) \in C^0(\Omega_{\mathrm{exp}} \setminus \{(1, 0)\})$, the lower bound $u \ge G_A(w_1, 1)$ provides uniform $t \to -\infty$ coercivity for Berge's maximum theorem on compact subsets of $A \setminus \{1\}$, so joint continuity of $(\lambda, w_1) \mapsto W_\lambda(w_1)$, connectedness of $\Omega_\lambda$, and the exact sandwich inequality of Lemma~\ref{lem:sandwich}(3) (using the lower pole bound $W_\lambda(w_1) \ge \lambda G_A(w_1, 1) = \lambda\log|w_1 - 1| + O(1)$ in place of $h_s$) hold verbatim on $A$.
+whenever $2C(1 - \chi(\rho)) \le \alpha$ (which holds on collars near $|\rho| = 7$ since $\chi(\pm 7) = 1$). Taking $\inf_{t < -\phi(\rho)}$ forces $W_\lambda(w_1) = \phi(\rho)$ near $|\rho| = 7$, so $\overline{\Omega_\lambda} \Subset A$. Under $g_{\Omega_{\mathrm{exp}}}(\cdot, (1, 0)) \in C^0(\Omega_{\mathrm{exp}} \setminus \{(1, 0)\})$, the lower bound $u \ge G_A(w_1, 1)$ provides uniform $t \to -\infty$ coercivity for Berge's maximum theorem on compact subsets of $A \setminus \{1\}$, so joint continuity of $(\lambda, w_1) \mapsto W_\lambda(w_1)$, connectedness of $\Omega_\lambda$, and the exact sandwich inequality of Lemma~\ref{lem:sandwich}(3) (replacing the lower pole barrier $h_s$ in the proof of Lemma~\ref{lem:sandwich}(3) by $\lambda G_A(w_1, 1) \le W_\lambda(w_1)$, which matches the $\lambda\log|w_1 - 1|$ singularity at $w_1 = 1$ since $\lambda G_A(\cdot, 1) \le 0 \le \phi(\log|\cdot|)$ is admissible for $W_\lambda$) hold verbatim on $A$.
 
 Lift via the holomorphic covering $\pi_{\mathrm{cov}}(\rho + i\theta) = e^{\rho + i\theta}$ to the infinite strip $\widetilde{A} := (-7, 7) \times \R$, and let $\widetilde{W}_\lambda(z)$ ($z = \rho + i\theta$) be the obstacle envelope on $\widetilde{A}$ with obstacle $\phi(\rho)$ and single pole $\lambda\log|z| + O(1)$ at $z = 0$ (since $\log|e^z - 1| = \log|z| + O(|z|)$ near $0$). For every $\lambda \in (0, 8]$, $\sqrt{2\lambda} \le 4$, so $B(0, \sqrt{2\lambda}) \subset \{|\rho| \le 4\}$ where $\phi(\rho) \equiv \frac{1}{2}\rho^2 = \frac{1}{4}(\rho^2 + \theta^2) + \frac{1}{4}(\rho^2 - \theta^2)$. Define
 \[
@@ -1064,21 +1063,25 @@ Therefore $t \mapsto u(\rho, \theta, t)$ is not twice differentiable at $t = t_c
 
 Theorems~\ref{thm:main} and~\ref{thm:annular} resolve the thirty-eight-year-old interior regularity question formulated by B\l ocki~\cite{DinewGuedjZeriahi2016} and show that the interior $C^{1,1}$ regularity proved by Guan~\cite{Guan1998} and B\l ocki~\cite{Blocki2000} is sharp even for a single pole on topologically trivial, degree-$4$ real-algebraic strictly pseudoconvex domains in every dimension $n \ge 2$. Both proofs also isolate two concrete free-boundary mechanisms---interior coincidence-island nucleation and Hele--Shaw topological neck-pinching---by which interior singularities of degenerate homogeneous complex Monge--Amp\`ere equations form without any boundary obstruction. Our results sharpen the boundary between smoothness and interior singularity formation, leaving open both the exact analytical profile of the singularity and the geometric threshold beyond convexity. In both models, our proofs rule out twice differentiability at $t = t_c$ via a dichotomy between a non-degenerate flat plateau in $\partial_t u$ and a sharp one-sided curvature gap, without needing to settle the exact one-sided limits across $\Sigma_c$. We expect the non-degenerate plateau never occurs in either construction:
 
-\medskip
-\noindent\textbf{Conjecture 5.1 (Exact singularity profile across $\Sigma_c$).}
-\emph{For every $w_1 \in B(0, \frac{15}{16}) \setminus \{0, q_*\}$ in Theorem~\ref{thm:main}, the right second derivative $\partial_{tt} u(w_1, t)$ exists for $t > t_c(w_1)$ close to $t_c(w_1)$ and vanishes continuously as $t \to t_c(w_1)^+$ while $\lim_{t \to t_c(w_1)^-} \partial_{tt} u(w_1, t)$ exists and is strictly positive. Likewise, for every $z = \rho + i\theta \in B(0, \pi) \setminus \{0\}$ in Theorem~\ref{thm:annular}, the left limit $\lim_{t \to t_c(z)^-} \partial_{tt} u(\rho, \theta, t)$ exists and satisfies $0 < \lim_{t \to t_c(z)^-} \partial_{tt} u < \frac{8\pi^2}{(\pi^2+2)^3}$, producing a genuine jump discontinuity in $\partial_{tt} u$ across $\Sigma_c$.}
+\begin{conjecture}[Exact singularity profile across $\Sigma_c$]
+\label{conj:profile}
+For every $w_1 \in B(0, \frac{15}{16}) \setminus \{0, q_*\}$ in Theorem~\ref{thm:main}, the right second derivative $\partial_{tt} u(w_1, t)$ exists for $t > t_c(w_1)$ close to $t_c(w_1)$ and vanishes continuously as $t \to t_c(w_1)^+$ while $\lim_{t \to t_c(w_1)^-} \partial_{tt} u(w_1, t)$ exists and is strictly positive. Likewise, for every $z = \rho + i\theta \in B(0, \pi) \setminus \{0\}$ in Theorem~\ref{thm:annular}, the left limit $\lim_{t \to t_c(z)^-} \partial_{tt} u(\rho, \theta, t)$ exists and satisfies $0 < \lim_{t \to t_c(z)^-} \partial_{tt} u < \frac{8\pi^2}{(\pi^2+2)^3}$, producing a genuine jump discontinuity in $\partial_{tt} u$ across $\Sigma_c$.
+\end{conjecture}
 
-\medskip
-Separately, whereas Lempert's theorem~\cite{Lempert1981} guarantees $C^\infty$ smoothness on every smoothly bounded strictly convex domain, our contractible domain $\Omega_\eta$ in Theorem~\ref{thm:main} is non-convex and fails to be star-shaped with respect to the pole $0$ because of the fiber bulge above $w_1 = \frac{1}{3}$. Determining the weakest geometric condition intermediate between strict convexity and contractibility that forces interior $C^2$ regularity remains open.
+Separately, whereas Lempert's theorem~\cite{Lempert1981} guarantees $C^\infty$ smoothness on every smoothly bounded strictly convex domain, our contractible domain $\Omega_\eta$ in Theorem~\ref{thm:main} is non-convex and fails to be star-shaped with respect to the pole $0$ because of the fiber bulge above $w_1 = \frac{1}{3}$. Determining the weakest geometric condition intermediate between strict convexity and contractibility that forces interior $C^2$ regularity remains open; motivated by the local-pocket mechanism of Theorem~\ref{thm:main}, we suspect star-shapedness alone does not suffice.
 
-\medskip
-\noindent\textbf{Conjecture 5.2 (Star-shaped strictly pseudoconvex domains).}
-\emph{There exists a smoothly bounded strictly pseudoconvex domain $\Omega \subset \C^n$ ($n \ge 2$) that is star-shaped with respect to a pole $w \in \Omega$ whose single-pole pluricomplex Green function $g_\Omega(\cdot, w)$ fails to belong to $C^2(\Omega \setminus \{w\})$.}
+\begin{conjecture}[Star-shaped strictly pseudoconvex domains]
+\label{conj:starshaped}
+There exists a smoothly bounded strictly pseudoconvex domain $\Omega \subset \C^n$ ($n \ge 2$) that is star-shaped with respect to a pole $w \in \Omega$ whose single-pole pluricomplex Green function $g_\Omega(\cdot, w)$ fails to belong to $C^2(\Omega \setminus \{w\})$.
+\end{conjecture}
 
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
 
 \begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\small
 
 \bibitem{BedfordDemailly1988}
 E.~Bedford and J.-P.~Demailly,
