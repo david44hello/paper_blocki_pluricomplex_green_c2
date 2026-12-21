@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-21 02:47:34 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 9648599d5b0a8b06cb70fde8a0138dc0defd0badef91bf19dfb1bd4527d620f9
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-21 02:47:28 UTC (signed by DigiCert, serial 0x27421706354E618C43C92285C1835745; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-21 02:47 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981009 at 2026-12-21 03:06:20 UTC (block hash 000000000000000000000c7289901334504c02ed3768bba3dae1d890b6e9d3e0; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -61,8 +61,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 9648599d5b0a8b06cb70fde8a0138dc0defd0badef91bf19dfb1bd4527d620f9) at 2026-12-21 02:47:28 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): Goel_blocki_pluricomplex_green_c2_v3.pdf.tsr certifies Goel_blocki_pluricomplex_green_c2_v3.pdf (SHA-256 1a3176b7b88121a0a67d1c9559431f0ff9b9ba455ce045b67868103f87ac8141) at 2026-12-21 02:47:28 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 9648599d5b0a8b06cb70fde8a0138dc0defd0badef91bf19dfb1bd4527d620f9) — Pending Bitcoin confirmation — submitted 2026-12-21 02:47 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): Goel_blocki_pluricomplex_green_c2_v3.pdf.ots certifies Goel_blocki_pluricomplex_green_c2_v3.pdf (SHA-256 1a3176b7b88121a0a67d1c9559431f0ff9b9ba455ce045b67868103f87ac8141) — Pending Bitcoin confirmation — submitted 2026-12-21 02:47 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 9648599d5b0a8b06cb70fde8a0138dc0defd0badef91bf19dfb1bd4527d620f9) — Confirmed in Bitcoin block #981009 at 2026-12-21 03:06:20 UTC (block 000000000000000000000c7289901334504c02ed3768bba3dae1d890b6e9d3e0).
+- OpenTimestamps (.ots): Goel_blocki_pluricomplex_green_c2_v3.pdf.ots certifies Goel_blocki_pluricomplex_green_c2_v3.pdf (SHA-256 1a3176b7b88121a0a67d1c9559431f0ff9b9ba455ce045b67868103f87ac8141) — Confirmed in Bitcoin block #981009 at 2026-12-21 03:06:20 UTC (block 000000000000000000000c7289901334504c02ed3768bba3dae1d890b6e9d3e0).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
