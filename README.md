@@ -2,19 +2,19 @@
 
 **Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
 
-**Preprint (v3, December 20, 2026, 22 pages):** [`paper/Goel_blocki_pluricomplex_green_c2_v3.pdf`](paper/Goel_blocki_pluricomplex_green_c2_v3.pdf) · [`tex/blocki_pluricomplex_green_c2_v3.tex`](tex/blocki_pluricomplex_green_c2_v3.tex)
-**Zenodo DOI (all versions):** https://doi.org/10.5281/zenodo.24886215 (v2.00: https://doi.org/10.5281/zenodo.24912404 ; v1.02: https://doi.org/10.5281/zenodo.24886216 )
+**Preprint (v4, 22 pages):** [`paper/Goel_blocki_pluricomplex_green_c2_v4.pdf`](paper/Goel_blocki_pluricomplex_green_c2_v4.pdf) · [`tex/blocki_pluricomplex_green_c2_v4.tex`](tex/blocki_pluricomplex_green_c2_v4.tex)
+**Permanent record:** https://mathpreprints.org/ZIDQF.DJQJS
+**Zenodo DOI (all versions):** https://doi.org/10.5281/zenodo.24886215 (v4: https://doi.org/10.5281/zenodo.25528595 ; v3: https://doi.org/10.5281/zenodo.25468980 ; v2.00: https://doi.org/10.5281/zenodo.24912404 ; v1.02: https://doi.org/10.5281/zenodo.24886216 )
 **Hexagon Math:** https://hexagonmath.org/2612.00645 (`hexagon:2612.00645`)
 **Timestamp proofs:** [`timestamps/`](https://github.com/david44hello/paper_blocki_pluricomplex_green_c2/tree/main/timestamps)
 
 ## Summary
 
-This paper resolves Question 28 of Z. Błocki (in Dinew, Guedj, and Zeriahi, 2016) by constructing explicit smoothly bounded, contractible, degree-4 real-algebraic strictly pseudoconvex Hartogs domains in every dimension $n \ge 2$ whose single-pole pluricomplex Green functions fail to be interior $C^2$, together with an explicit annular counterexample in $\mathbb{C}^2$. These results are verified in Lean.
+This paper resolves Question 28 of Z. Błocki (in Dinew, Guedj, and Zeriahi, 2016) by constructing explicit smoothly bounded, contractible, degree-4 real-algebraic strictly pseudoconvex Hartogs domains in every dimension $n \ge 2$ whose single-pole pluricomplex Green functions fail to be interior $C^2$, together with an explicit annular counterexample in $\mathbb{C}^2$.
 
-## Lean 4 Formalization & Palomar Registration
+## Lean 4 Verification
 
-- **Full Lean 4 formalization (`v3`, preserved byte-identically from `v2.00`):** [`lean/`](https://github.com/david44hello/paper_blocki_pluricomplex_green_c2/tree/v3/lean) and [`comparator/`](https://github.com/david44hello/paper_blocki_pluricomplex_green_c2/tree/v3/comparator) — verified in Lean 4 using only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero custom axioms and zero `sorry`, checked standalone with `lake comparator` using `nanoda` 0.4.32 across all 22 mapped declarations (Theorems 1.1 and 1.2, Proposition 2.1, Lemmas 2.2–2.3, and Lemmas 3.1–3.3; the pointwise curvature bounds along $`\Sigma_c`$ use the paper's $C^1$ regularity condition).
-- **Palomar Registry Entry (`6` selected declarations):** [PALOMAR-2026-12-06-000084 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000084&version=1) — registers the 6 selected Theorem 1.1 and 1.2 declarations (distinct from the full 22-declaration standalone comparison).
+Lean 4 source: https://github.com/david44hello/paper_blocki_pluricomplex_green_c2/tree/v3/lean (checked with `lake comparator` using `nanoda` 0.4.32; Palomar entry `PALOMAR-2026-12-06-000084` v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000084&version=1 registers 6 selected statements, two for Theorem 1.1 and four for Theorem 1.2, on tag https://github.com/david44hello/paper_blocki_pluricomplex_green_c2/tree/v2.02/lean ). 20 of 22 checked statements are proved unconditionally (the geometry of the domains and the failure of $C^2$ in Theorems 1.1 and 1.2, the explicit formula of Theorem 1.2(1), Proposition 2.1, Lemma 2.2, and Lemmas 2.3 and 3.1–3.3 under the continuity hypothesis they state), and 2 (the failure of twice differentiability at every point of $`\Sigma_c`$ in Theorems 1.1 and 1.2(2)) are proved from one cited result (the $C^1$ regularity of the Green function away from its pole, Błocki (2000)) passed as a theorem input (not formalized in Lean, and not a custom Lean axiom).
 
 ## How to verify
 
